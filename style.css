@@ -1,8 +1,8 @@
 :root {
   --black: #08080c;
   --dark: #111118;
-  --red: #f12d42;
-  --blue: #326cff;
+  --red: #ff5c9a;
+  --blue: #ffc1d6;
   --white: #f8f5f5;
   --muted: #aaa7b3;
 }
@@ -81,7 +81,7 @@ nav a:hover {
   align-items: center;
   gap: 50px;
   background:
-    radial-gradient(circle at 10% 20%, #28101d 0%, transparent 35%),
+    radial-gradient(circle at 10% 20%, #2c101d 0%, transparent 35%),
     var(--black);
 }
 
@@ -117,7 +117,7 @@ h1 span, h2 span {
   display: inline-block;
   text-decoration: none;
   color: white;
-  background: linear-gradient(100deg, var(--red), #a91445);
+  background: linear-gradient(100deg, var(--red), #d83e78);
   padding: 16px 27px;
   font-size: 11px;
   letter-spacing: 2px;
@@ -126,7 +126,7 @@ h1 span, h2 span {
 }
 
 .button:hover {
-  background: linear-gradient(100deg, var(--blue), #6545c9);
+  background: linear-gradient(100deg, var(--blue), #f0a3c0);
   transform: translateY(-4px);
 }
 
@@ -290,7 +290,7 @@ h1 span, h2 span {
 
 .booking {
   background:
-    radial-gradient(circle at 50% 100%, #24122d, transparent 60%),
+    radial-gradient(circle at 50% 100%, #2a1420, transparent 60%),
     var(--black);
 }
 
@@ -375,4 +375,155 @@ footer p {
   .gallery-item {
     height: 400px;
   }
+}
+
+/* BOOKING FORM */
+
+.booking-form {
+  max-width: 550px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 16px;
+  background: #111118;
+  border: 1px solid #343445;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  border-radius: 3px;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: var(--blue);
+}
+
+.booking-form select option {
+  background: #111118;
+}
+
+.booking-form label {
+  font-size: 12px;
+  color: #aaa7b3;
+  margin-bottom: -12px;
+}
+
+.booking-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.booking-form button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#formMessage {
+  text-align: center;
+  font-size: 13px;
+  color: var(--blue);
+}
+
+/* GALLERY INTERACTION */
+
+.gallery-item {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  transition: transform .4s;
+}
+
+.gallery-item:hover {
+  filter: brightness(1.15);
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BACK TO TOP */
+
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--red);
+  background: #111118;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  display: none;
+  z-index: 999;
+  transition: .3s;
+}
+
+#backToTop:hover {
+  background: var(--red);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  .booking-form {
+    width: 100%;
+  }
+}
+
+/* GALLERY LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, .95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.lightbox-image {
+  width: min(800px, 90vw);
+  height: min(75vh, 650px);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 45px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: var(--red);
 }

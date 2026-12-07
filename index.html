@@ -111,9 +111,42 @@
   <p class="eyebrow">YOUR NEXT SET STARTS HERE</p>
   <h2>Ready for Your <span>Transformation?</span></h2>
   <p>Let's create something beautiful together.</p>
-  <a href="https://instagram.com/" class="button">BOOK YOUR APPOINTMENT ↗</a>
-  <p class="booking-note">Follow us on Instagram for inspiration and updates.</p>
+
+  <form id="bookingForm" class="booking-form">
+    <input type="text" id="clientName" placeholder="Your Full Name" required>
+
+    <input type="email" id="clientEmail" placeholder="Your Email Address" required>
+
+    <input type="tel" id="clientPhone" placeholder="Phone Number" required>
+
+    <select id="serviceSelect" required>
+      <option value="">Choose Your Service</option>
+      <option value="Full Set">Full Set</option>
+      <option value="Gel Manicure">Gel Manicure</option>
+      <option value="Custom Nail Art">Custom Nail Art</option>
+      <option value="Fills & Maintenance">Fills & Maintenance</option>
+    </select>
+
+    <label for="appointmentDate">Preferred Appointment Date</label>
+    <input type="date" id="appointmentDate" required>
+
+    <textarea id="clientNotes" placeholder="Tell us about your dream nail set!"></textarea>
+
+    <button type="submit" class="button">
+      REQUEST APPOINTMENT ↗
+    </button>
+
+    <p id="formMessage" aria-live="polite"></p>
+  </form>
 </section>
+
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
 
 <footer>
   <a href="#" class="logo">YERI'S <span>NAIL ALCHEMY</span></a>
